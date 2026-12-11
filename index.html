@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artin Ahrari — Full-Stack Developer &amp; AI Engineer</title>
+<link rel="icon" type="image/png" href="./images/artexis.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#08090b;
+  --bg-soft:#0e1013;
+  --panel:rgba(20,22,25,.82);
+  --panel-strong:#141619;
+  --ink:#f4f0e7;
+  --mut:#a7a19a;
+  --line:rgba(213,170,91,.22);
+  --gold:#d6ad65;
+  --gold-bright:#f2d18b;
+  --gold-deep:#8e642d;
+  --chip:rgba(214,173,101,.10);
+  --shadow:0 24px 70px rgba(0,0,0,.38);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;background:var(--bg)}
+body{
+  margin:0;color:var(--ink);
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(181,132,57,.16),transparent 48%),
+    radial-gradient(circle at 5% 38%,rgba(173,126,58,.07),transparent 25%),
+    linear-gradient(180deg,#090a0c 0%,#0b0d10 52%,#08090b 100%);
+  font:400 16px/1.75 "DM Sans",system-ui,sans-serif;
+  min-height:100vh;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:linear-gradient(to bottom,black,transparent 75%);
+}
+.w{width:min(1160px,100% - 48px);margin:0 auto}
+nav{
+  position:sticky;top:14px;z-index:20;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 22px;
+  margin:22px 0 0;padding:12px 16px;
+  border:1px solid rgba(214,173,101,.2);border-radius:18px;
+  background:rgba(12,14,16,.78);backdrop-filter:blur(18px);
+  box-shadow:0 12px 40px rgba(0,0,0,.22);
+}
+nav b{
+  width:74px;height:44px;display:grid;place-items:center;flex-shrink:0;
+  border:1px solid rgba(242,209,139,.55);border-radius:13px;
+  background:linear-gradient(145deg,rgba(242,209,139,.18),rgba(142,100,45,.08));
+  color:var(--gold-bright);font:700 15px "Unbounded",sans-serif;letter-spacing:-.08em;
+  text-shadow:0 0 18px rgba(214,173,101,.25)
+}
+nav>div:not(.lg){display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+nav a{
+  color:#c2bcb2;text-decoration:none;font-size:14px;font-weight:500;
+  padding:9px 13px;border-radius:10px;white-space:nowrap;transition:.2s ease
+}
+nav a:hover,nav a:focus-visible{color:var(--gold-bright);background:rgba(214,173,101,.09)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+.lg{flex-shrink:0;display:flex;border:1px solid rgba(214,173,101,.28);border-radius:11px;overflow:hidden;margin-inline-start:4px;background:#0b0d0f}
+.lg button{font:500 12px "JetBrains Mono",monospace;background:none;color:#aaa398;border:0;padding:8px 12px;cursor:pointer;transition:.2s}
+.lg button.on{background:linear-gradient(135deg,#e4c17d,#a87837);color:#17130d}
+.hero{
+  position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;
+  padding:105px 0 112px;min-height:590px
+}
+.hero:before{
+  content:"";position:absolute;z-index:-1;right:4%;top:16%;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(214,173,101,.12),transparent 68%);filter:blur(12px)
+}
+.hi{display:inline-flex;align-items:center;gap:10px;color:var(--gold-bright);font:500 13px "JetBrains Mono",monospace;letter-spacing:.04em;margin:0 0 22px}
+.hi:before{content:"";width:26px;height:1px;background:var(--gold)}
+h1{font:700 clamp(42px,6.4vw,76px)/1.08 "Unbounded",sans-serif;margin:0 0 22px;letter-spacing:-.055em;color:#f6f1e8}
+.type{font:500 clamp(17px,2.2vw,22px)/1.5 "JetBrains Mono",monospace;min-height:1.6em;color:var(--gold-bright);margin:0 0 22px}
+.type i{display:inline-block;width:.55em;height:1.05em;background:var(--gold-bright);vertical-align:-.15em;margin-left:4px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{max-width:34em;color:#b8b2a9;font-size:18px;line-height:1.9;margin:0 0 30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:11px 22px;border-radius:12px;font-weight:700;text-decoration:none;
+  color:#17130d;background:linear-gradient(135deg,#f0d18e,#b88743);
+  border:1px solid rgba(255,226,166,.45);box-shadow:0 10px 26px rgba(173,126,58,.17);
+  transition:transform .22s,box-shadow .22s,background .22s
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);box-shadow:0 16px 32px rgba(173,126,58,.25);background:linear-gradient(135deg,#ffe2a6,#c4944d)}
+.btn.o{background:rgba(255,255,255,.025);color:var(--gold-bright);border:1px solid rgba(214,173,101,.38);box-shadow:none;margin-left:9px}
+.btn.o:hover,.btn.o:focus-visible{background:rgba(214,173,101,.11);border-color:var(--gold)}
+
+.hero-panel{
+  position:relative;isolation:isolate;min-width:0;overflow:hidden;
+  padding:30px;border:1px solid rgba(214,173,101,.30);border-radius:24px;
+  background:linear-gradient(145deg,rgba(24,25,26,.96),rgba(11,13,15,.96));
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,226,166,.08);
+}
+.hero-panel:before{
+  content:"";position:absolute;z-index:-1;right:-90px;top:-120px;width:270px;height:270px;
+  border-radius:50%;background:radial-gradient(circle,rgba(214,173,101,.13),transparent 68%);
+}
+.panel-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.panel-kicker,.panel-foot{font:500 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:#c7a66c}
+.panel-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(214,173,101,.3);border-radius:11px;color:var(--gold-bright);background:rgba(214,173,101,.08)}
+.panel-title{font:700 clamp(20px,2.2vw,27px)/1.35 "Unbounded",sans-serif;letter-spacing:-.04em;color:#f4f0e7;margin:0 0 22px}
+.expertise-link{display:flex;align-items:center;gap:15px;padding:17px 14px;margin:0 -14px;text-decoration:none;color:var(--ink);border-top:1px solid rgba(214,173,101,.14);border-radius:12px;transition:background .2s,border-color .2s,transform .2s}
+.expertise-link:hover,.expertise-link:focus-visible{background:rgba(214,173,101,.075);transform:translateX(4px);border-color:rgba(214,173,101,.36)}
+.expertise-number{font:500 12px "JetBrains Mono",monospace;color:#b88b4c;min-width:25px}
+.expertise-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.expertise-copy strong{font-size:15px;font-weight:700;color:#f0e7d8}
+.expertise-copy small{font-size:12px;color:#99938a;line-height:1.5}
+.expertise-arrow{margin-inline-start:auto;color:var(--gold-bright);font-size:20px;transition:transform .2s}
+.expertise-link:hover .expertise-arrow{transform:translate(3px,-3px)}
+.panel-foot{display:flex;align-items:center;gap:10px;margin-top:19px;font-size:9px;color:#8f8067}
+.panel-line{height:1px;width:28px;background:var(--gold-deep)}
+html[lang=fa] .panel-title,html[lang=fa] .expertise-copy strong,html[lang=fa] .expertise-copy small{font-family:Vazirmatn,"DM Sans",sans-serif}
+html[lang=fa] .panel-kicker,html[lang=fa] .panel-foot{letter-spacing:0}
+
+.hero-art{
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;
+  aspect-ratio: 4 / 3;border-radius:24px;
+  border:1px solid rgba(214,173,101,.34);
+  background:#090a0c;box-shadow:var(--shadow),0 0 42px rgba(173,126,58,.10);
+}
+.hero-art img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  filter:saturate(.94) contrast(1.03);
+}
+.hero-art:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(145deg,rgba(242,209,139,.10),transparent 35%,rgba(0,0,0,.12));
+  box-shadow:inset 0 0 0 1px rgba(255,226,166,.08),inset 0 -35px 55px rgba(0,0,0,.18);
+}
+section{position:relative;padding:78px 0;border-top:1px solid rgba(214,173,101,.14)}
+section h2{
+  display:flex;align-items:center;gap:16px;
+  font:700 clamp(25px,3.5vw,36px)/1.3 "Unbounded",sans-serif;
+  margin:0 0 34px;letter-spacing:-.035em;color:#f2eee5
+}
+section h2:after{content:"";height:1px;flex:1;max-width:160px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.65}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,rgba(25,27,29,.92),rgba(15,17,19,.92));
+  border:1px solid rgba(214,173,101,.17);border-radius:19px;padding:26px;
+  box-shadow:0 12px 34px rgba(0,0,0,.13);
+  transition:transform .25s,border-color .25s,box-shadow .25s
+}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(242,209,139,.42),transparent);opacity:.7}
+.card:hover{transform:translateY(-5px);border-color:rgba(214,173,101,.48);box-shadow:0 20px 45px rgba(0,0,0,.28)}
+.card h3{font:700 18px/1.45 "Unbounded",sans-serif;margin:0 0 10px;color:#f3eadb}
+.card p{color:#aaa49b;margin:0 0 18px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{
+  background:rgba(214,173,101,.09);border:1px solid rgba(214,173,101,.16);
+  color:#ddc18e;border-radius:8px;padding:5px 11px;font:500 12px "JetBrains Mono",monospace
+}
+.front,.back,.design,.hardware{border-top:2px solid var(--gold-deep)}
+.front:after,.back:after,.design:after,.hardware:after{
+  content:"";position:absolute;top:0;left:26px;width:58px;height:2px;background:var(--gold-bright);box-shadow:0 0 14px rgba(214,173,101,.45)
+}
+.proj{display:flex;flex-direction:column;min-height:230px}
+.proj .t{margin-top:auto}
+.edu{display:flex;gap:24px;align-items:flex-start}
+.edu .y{font:500 13px "JetBrains Mono",monospace;color:var(--gold-bright);min-width:90px;padding:5px 12px;border:1px solid rgba(214,173,101,.22);border-radius:9px;background:rgba(214,173,101,.08);text-align:center}
+.ct .card{color:var(--ink);text-decoration:none;margin:0}
+.ct .card p{margin:0;overflow-wrap:anywhere}
+.ct .card:hover,.ct a.card:focus-visible{border-color:var(--gold)}
+footer{padding:34px 0 52px;color:#89837b;border-top:1px solid rgba(214,173,101,.14);font-size:14px}
+html[lang=fa] body,html[lang=fa] h1,html[lang=fa] h2,html[lang=fa] h3,html[lang=fa] .hi,html[lang=fa] .type,html[lang=fa] .btn,html[lang=fa] nav b,html[lang=fa] nav a,html[lang=fa] .edu .y{font-family:Vazirmatn,"DM Sans",sans-serif}
+html[lang=fa] h1,html[lang=fa] h2{letter-spacing:0}
+html[dir=rtl] .btn.o{margin-left:0;margin-right:9px}
+html[dir=rtl] .ct p.en{text-align:right}
+html[dir=rtl] section h2:after{background:linear-gradient(270deg,var(--gold),transparent)}
+@media(max-width:820px){
+ .w{width:min(100% - 34px,680px)}
+ nav{top:8px;padding:10px 12px}
+ .hero{grid-template-columns:1fr;gap:30px;padding:76px 0 82px;min-height:unset}
+ .hero:before{right:0;top:5%;width:260px;height:260px}
+ .hero-panel{max-width:100%;width:min(100%,560px);margin-inline:auto}
+ .g3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:580px){
+ .w{width:calc(100% - 28px)}
+ nav{justify-content:space-between;gap:10px}
+ nav>div:not(.lg){order:3;width:100%;justify-content:center;gap:2px}
+ nav a{font-size:12px;padding:7px 9px}
+ nav b{width:40px;height:40px}
+ .hero{padding:58px 0 66px}
+ .lead{font-size:16px}
+ .g2,.g3{grid-template-columns:1fr}
+ section{padding:58px 0}
+ section h2{margin-bottom:25px}
+ .card{padding:22px}
+ .edu{flex-direction:column;gap:12px}
+ .btn{padding:10px 17px;font-size:14px}
+ .hero-panel{border-radius:18px;padding:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .type i{animation:none}html{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="w">
+<nav><b>ARTEXIS</b><div><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div><div class="lg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fa" aria-pressed="false">FA</button></div></nav>
+
+<header class="hero">
+<div>
+<p class="hi">Hi, welcome to Artin's website</p>
+<h1>Artin Ahrari</h1>
+<p class="type" aria-live="off"><span id="t">Full-Stack Developer</span><i></i></p>
+<p class="lead">A young person passionate about programming and technology, dedicated to building a more exciting future.</p>
+<a class="btn" href="#projects">See my work</a><a class="btn o" href="#skills">My skills</a>
+</div>
+<div class="hero-panel" aria-label="Explore areas of expertise">
+  <div class="panel-top"><span class="panel-kicker">EXPLORE MY EXPERTISE</span><span class="panel-mark" aria-hidden="true">✦</span></div>
+  <h2 class="panel-title">What can I help you build?</h2>
+  <a class="expertise-link" href="web-development.html">
+    <span class="expertise-number">01</span>
+    <span class="expertise-copy"><strong>Website Development</strong><small>Front-end · Back-end · Full-stack</small></span>
+    <span class="expertise-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="expertise-link" href="ai-ml.html">
+    <span class="expertise-number">02</span>
+    <span class="expertise-copy"><strong>AI Model Development &amp; Machine Learning</strong><small>Artificial Intelligence · Machine Learning · Deep Learning</small></span>
+    <span class="expertise-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="expertise-link" href="#skills">
+    <span class="expertise-number">03</span>
+    <span class="expertise-copy"><strong>Design &amp; Technology</strong><small>Creative tools · Hardware · Networking</small></span>
+    <span class="expertise-arrow" aria-hidden="true">↗</span>
+  </a>
+  <div class="panel-foot"><span class="panel-line"></span><span>SELECT AN AREA TO EXPLORE</span></div>
+</div>
+</header>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="g2">
+<div class="card front"><h3>Front-end</h3><p>Building the part of the website people see and use.</p>
+<ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+<div class="card back"><h3>Back-end</h3><p>Building the server, logic and data behind the website.</p>
+<ul class="chips"><li>Python</li><li>Django</li><li>MySQL</li><li>PHP</li><li>Node.js</li></ul></div>
+<div class="card design"><h3>Design and edit</h3><p>Creating graphics, and editing video and motion.</p>
+<ul class="chips"><li>Photoshop</li><li>Illustrator</li><li>Premiere</li><li>After Effects</li></ul></div>
+<div class="card hardware"><h3>Computer Hardware</h3><p>Hardware specialist, assembling computer parts and systems.</p>
+<ul class="chips"><li>PC Assembly</li><li>Fixing hardware defects</li><li>Operating System Installation</li><li>Networking</li></ul></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="g3">
+<div class="card proj"><h3>Websites</h3><p>I have built several websites, from the page layout to the server behind it.</p><ul class="chips t"><li>HTML</li><li>CSS</li><li>JS</li></ul></div>
+<div class="card proj"><h3>Python apps</h3><p>I have done several projects with Python, machine learning, deep learning and back-end websites.</p><ul class="chips t"><li>Python</li><li>Django</li><li>Scikit-learn</li><li>PyTorch</li></ul></div>
+<div class="card proj"><h3>Machine Learning</h3><p>Teaching computers to learn from data and make predictions without being explicitly programmed.</p><ul class="chips t"><li>Scikit-learn</li><li>TensorFlow</li><li>PyTorch</li></ul></div>
+</div>
+</section>
+
+<section id="education">
+<h2>Education</h2>
+<div class="card edu"><div class="y">Now</div><div><h3>Computer student</h3><p style="margin:0">Studying computer while building real projects in web development, AI and machine learning.</p></div></div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<div class="g2 ct">
+<a class="card" href="mailto:artinahrari89@gmail.com"><h3>Email</h3><p class="en" dir="ltr">artinahrari89@gmail.com</p></a>
+<a class="card" href="https://instagram.com/artin_ahrari" target="_blank" rel="noopener"><h3>Instagram</h3><p class="en" dir="ltr">@artin_ahrari</p></a>
+<div class="card"><h3>Office</h3><p>Artexis Company building, Vokala allay no. 28, Shiraz, Iran</p></div>
+<a class="card" href="tel:+989017118266"><h3>Phone</h3><p class="en" dir="ltr">+98 901 711 8266</p></a>
+</div>
+</section>
+<footer>© Artin Ahrari</footer>
+</div>
+<script>
+(function(){
+var fa={
+"Skills":"مهارت‌ها","Projects":"پروژه‌ها","Education":"تحصیلات","Contact":"تماس با ما",
+"Hi, welcome to Artin's website":"سلام، به وبسایت آرتین خوش آمدی","Artin Ahrari":"آرتین احراری","© Artin Ahrari":"© آرتین احراری",
+"A young person passionate about programming and technology, dedicated to building a more exciting future.":"جوانی عاشق برنامه‌نویسی و فناوری که برای ساختن آینده‌ای هیجان‌انگیزتر تلاش می‌کند.",
+"See my work":"نمونه کارهای من","My skills":"مهارت‌های من",
+"Front-end":"فرانت‌اند","Building the part of the website people see and use.":"ساختن بخشی از وب‌سایت که کاربران می‌بینند و استفاده می‌کنند.",
+"Back-end":"بک‌اند","Building the server, logic and data behind the website.":"ساختن سرور، منطق و داده‌های پشت وب‌سایت.",
+"Design and edit":"طراحی و ادیت","Creating graphics, and editing video and motion.":"ساخت طرح‌های گرافیکی و ادیت ویدیو و موشن.",
+"Computer Hardware":"سخت‌افزار کامپیوتر","Hardware specialist, assembling computer parts and systems.":"کارشناس سخت‌افزار و اسمبل قطعات و سیستم‌های کامپیوتری.",
+"Websites":"وب‌سایت‌ها","I have built several websites, from the page layout to the server behind it.":"چندین وب‌سایت ساخته‌ام، از طراحی صفحه تا سرور پشت آن.",
+"Python apps":"برنامه‌های پایتون","I have done several projects with Python, machine learning, deep learning and back-end websites.":"چند پروژه با پایتون، یادگیری ماشین، یادگیری عمیق و وب‌سایت‌های سمت بک‌اند انجام داده‌ام.",
+"Machine Learning":"یادگیری ماشین","Teaching computers to learn from data and make predictions without being explicitly programmed.":"آموزش کامپیوتر برای یادگیری از روی داده‌ها و پیش‌بینی، بدون برنامه‌نویسی صریح.",
+"Now":"اکنون","Computer student":"دانشجوی کامپیوتر","Studying computer while building real projects in web development, AI and machine learning.":"تحصیل در رشته کامپیوتر و ساخت پروژه‌های واقعی در توسعه وب، هوش مصنوعی و یادگیری ماشین.",
+"Email":"ایمیل","Instagram":"اینستاگرام","Office":"آدرس محل کار","Phone":"تلفن",
+"EXPLORE MY EXPERTISE":"زمینه‌های تخصصی من","What can I help you build?":"برای ساخت چه چیزی می‌توانم کمکتان کنم؟",
+"Website Development":"توسعه وبسایت","Front-end · Back-end · Full-stack":"فرانت‌اند · بک‌اند · فول‌استک",
+"AI Model Development & Machine Learning":"توسعه مدل‌های هوش مصنوعی و یادگیری ماشین","Artificial Intelligence · Machine Learning · Deep Learning":"هوش مصنوعی · یادگیری ماشین · یادگیری عمیق",
+"Design & Technology":"طراحی و فناوری","Creative tools · Hardware · Networking":"ابزارهای گرافیکی · سخت‌افزار · شبکه",
+"SELECT AN AREA TO EXPLORE":"برای مشاهده، یک حوزه را انتخاب کنید",
+"Artexis Company building, Vokala allay no. 28, Shiraz, Iran":"ایران، شیراز، وکلا، کوچه ۲۸، ساختمان آرتکسیس کمپانی"
+};
+var nodes=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,k;
+while(n=tw.nextNode()){k=n.nodeValue.trim();if(fa[k])nodes.push([n,n.nodeValue,n.nodeValue.replace(k,fa[k])])}
+var we=["Full-Stack Developer","AI Engineer","Machine Learning Engineer"],
+wf=["توسعه‌دهنده فول‌استک","مهندس هوش مصنوعی","مهندس یادگیری ماشین"],
+w=we,el=document.getElementById("t"),i=0,j=w[0].length,del=true,tm,T=document.title,
+rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function s(){
+if(del){j--;el.textContent=w[i].slice(0,j);if(j<=0){del=false;i=(i+1)%w.length}tm=setTimeout(s,35)}
+else{j++;el.textContent=w[i].slice(0,j);if(j>=w[i].length){del=true;tm=setTimeout(s,1800)}else tm=setTimeout(s,70)}}
+function setL(l){
+var f=l==="fa",d=document.documentElement;
+d.lang=l;d.dir=f?"rtl":"ltr";
+nodes.forEach(function(x){x[0].nodeValue=f?x[2]:x[1]});
+document.title=f?"آرتین احراری — توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی":T;
+w=f?wf:we;i=0;j=w[0].length;del=true;el.textContent=w[0];
+clearTimeout(tm);if(!rm)tm=setTimeout(s,1800);
+document.querySelectorAll(".lg button").forEach(function(b){var on=b.dataset.l===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.querySelectorAll(".lg button").forEach(function(b){b.addEventListener("click",function(){setL(b.dataset.l)})});
+var sv="en";try{sv=localStorage.getItem("lang")||"en"}catch(e){}
+setL(sv==="fa"?"fa":"en");
+})();
+</script>
+</body>
+</html>
